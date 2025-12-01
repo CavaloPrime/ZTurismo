@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações | RP Turismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: var(--bg-secondary);
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-4) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .navbar-brand span {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+
+        .page-header {
+            margin-bottom: var(--space-8);
+        }
+
+        .page-title {
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-description {
+            color: var(--text-secondary);
+        }
+
+        .settings-section {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-section-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-size: var(--text-base);
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .setting-info p {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-300);
+            transition: var(--transition-base);
+            border-radius: var(--radius-full);
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition-base);
+            border-radius: var(--radius-full);
+        }
+
+        input:checked+.toggle-slider {
+            background: var(--gradient-primary);
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        .danger-zone {
+            border: 2px solid var(--error);
+        }
+
+        .danger-zone .settings-section-title {
+            color: var(--error);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="navbar-brand">
+                <img src="images/rp_turismo_logo_1764375591956.png" alt="RP Turismo">
+                <span>RP Turismo</span>
+            </a>
+
+            <a href="index.html" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                Voltar ao Feed
+            </a>
+        </div>
+    </nav>
+
+    <h4>Tema Escuro</h4>
+    <p>Ativar modo escuro para reduzir o brilho da tela</p>
+    </div>
+    <label class="toggle-switch">
+        <input type="checkbox" id="dark-mode-toggle">
+        <span class="toggle-slider"></span>
+    </label>
+    </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="settings-section">
+        <h2 class="settings-section-title">Notificações</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Notificações Push</h4>
+                <p>Receber notificações sobre novas atividades</p>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="push-notifications" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Notificações por E-mail</h4>
+                <p>Receber atualizações importantes por e-mail</p>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="email-notifications" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Privacy -->
+    <div class="settings-section">
+        <h2 class="settings-section-title">Privacidade</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Perfil Público</h4>
+                <p>Permitir que outros usuários vejam seu perfil</p>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="public-profile" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Mostrar Localização</h4>
+                <p>Exibir sua localização nos posts</p>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="show-location" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Account -->
+    <div class="settings-section">
+        <h2 class="settings-section-title">Conta</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>E-mail</h4>
+                <p id="user-email">usuario@email.com</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">Alterar</button>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Senha</h4>
+                <p>••••••••</p>
+            </div>
+            <button class="btn btn-secondary btn-sm">Alterar</button>
+        </div>
+    </div>
+
+    <!-- About -->
+    <div class="settings-section">
+        <h2 class="settings-section-title">Sobre</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Versão</h4>
+                <p>RP Turismo v1.0.0</p>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Termos de Uso</h4>
+                <p>Leia nossos termos e condições</p>
+            </div>
+            <button class="btn btn-ghost btn-sm">Ver</button>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Política de Privacidade</h4>
+                <p>Como tratamos seus dados</p>
+            </div>
+            <button class="btn btn-ghost btn-sm">Ver</button>
+        </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="settings-section danger-zone">
+        <h2 class="settings-section-title">Zona de Perigo</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Excluir Conta</h4>
+                <p>Deletar permanentemente sua conta e todos os dados</p>
+            </div>
+            <button class="btn btn-sm" id="delete-account-btn" style="background-color: var(--error); color: white;">
+                Excluir
+            </button>
+        </div>
+    </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script>
+        // Check authentication
+        const currentUser = storage.get('currentUser');
+        if (!currentUser) {
+            window.location.href = 'auth.html';
+        }
+
+        // Get user data
+        const users = storage.get('users') || [];
+        const user = users.find(u => u.id === currentUser.userId);
+
+        if (!user) {
+            storage.remove('currentUser');
+            window.location.href = 'auth.html';
+        }
+
+        // Display user email
+        document.getElementById('user-email').textContent = user.email;
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const currentTheme = theme.get();
+        darkModeToggle.checked = currentTheme === 'dark';
+
+        darkModeToggle.addEventListener('change', (e) => {
+            const newTheme = e.target.checked ? 'dark' : 'light';
+            theme.set(newTheme);
+            toast.success(`Tema ${newTheme === 'dark' ? 'escuro' : 'claro'} ativado!`);
+        });
+
+        // Other toggles
+        document.getElementById('push-notifications').addEventListener('change', (e) => {
+            toast.info(`Notificações push ${e.target.checked ? 'ativadas' : 'desativadas'}`);
+        });
+
+        document.getElementById('email-notifications').addEventListener('change', (e) => {
+            toast.info(`Notificações por e-mail ${e.target.checked ? 'ativadas' : 'desativadas'}`);
+        });
+
+        document.getElementById('public-profile').addEventListener('change', (e) => {
+            toast.info(`Perfil agora é ${e.target.checked ? 'público' : 'privado'}`);
+        });
+
+        document.getElementById('show-location').addEventListener('change', (e) => {
+            toast.info(`Localização ${e.target.checked ? 'visível' : 'oculta'} nos posts`);
+        });
+
+        // Delete account
+        document.getElementById('delete-account-btn').addEventListener('click', () => {
+            if (confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita.')) {
+                if (confirm('Última confirmação: todos os seus dados serão perdidos permanentemente.')) {
+                    // Remove user from users array
+                    const updatedUsers = users.filter(u => u.id !== user.id);
+                    storage.set('users', updatedUsers);
+
+                    // Remove current session
+                    storage.remove('currentUser');
+
+                    toast.success('Conta excluída com sucesso.');
+
+                    setTimeout(() => {
+                        window.location.href = 'auth.html';
+                    }, 2000);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

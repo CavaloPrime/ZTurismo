@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RP Turismo - Rede Social de Turismo de Ribeirão Pires">
+    <title>Feed | RP Turismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: var(--z-sticky);
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-4) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-6);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .navbar-brand span {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-search {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .navbar-search input {
+            width: 100%;
+            padding: var(--space-3) var(--space-4) var(--space-3) var(--space-12);
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+        }
+
+        .navbar-search i {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .navbar-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .navbar-icon:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .navbar-icon .badge-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--error);
+            border-radius: var(--radius-full);
+            border: 2px solid var(--surface);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            width: 220px;
+            background-color: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            padding: var(--space-2);
+            display: none;
+            flex-direction: column;
+            z-index: var(--z-dropdown);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .dropdown-menu.show {
+            display: flex;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            font-size: var(--text-sm);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: var(--space-2) 0;
+        }
+
+        .text-error {
+            color: var(--error);
+        }
+
+        .text-error:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+
+        /* Main Layout */
+        .main-layout {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--space-6) var(--space-4);
+            display: grid;
+            grid-template-columns: 240px 1fr 300px;
+            gap: var(--space-6);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-nav {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+            margin-bottom: var(--space-2);
+        }
+
+        .sidebar-nav-item:hover,
+        .sidebar-nav-item.active {
+            background-color: var(--bg-tertiary);
+            color: var(--primary);
+        }
+
+        .sidebar-nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Feed */
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+
+        .create-post-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .create-post-header {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+
+        .create-post-input {
+            flex: 1;
+            padding: var(--space-4);
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .create-post-input:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .create-post-actions {
+            display: flex;
+            gap: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .create-post-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3);
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .create-post-action:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--primary);
+        }
+
+        /* Post Card */
+        .post-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-4);
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .post-author-info h4 {
+            font-size: var(--text-base);
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .post-author-info p {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        .post-menu {
+            color: var(--text-tertiary);
+            cursor: pointer;
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .post-menu:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .post-content {
+            margin-bottom: var(--space-4);
+        }
+
+        .post-text {
+            margin-bottom: var(--space-4);
+            line-height: var(--leading-relaxed);
+        }
+
+        .post-location {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--primary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-4);
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+            cursor: pointer;
+        }
+
+        .post-stats {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-3) 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: var(--space-3);
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .post-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .post-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3);
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .post-action:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .post-action.liked {
+            color: var(--error);
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+
+        .widget {
+            background-color: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .widget-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-4);
+        }
+
+        .place-item {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+            cursor: pointer;
+            padding: var(--space-2);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+        }
+
+        .place-item:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .place-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .place-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+        }
+
+        .place-info h5 {
+            font-size: var(--text-sm);
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-1);
+        }
+
+        .place-info p {
+            font-size: var(--text-xs);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal);
+            padding: var(--space-4);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--surface);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-6);
+        }
+
+        .modal-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar,
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-search {
+                display: none;
+            }
+
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Buscar posts, lugares...">
+            </div>
+
+            <div class="navbar-actions">
+                <div class="navbar-icon" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="navbar-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-dot"></span>
+                </div>
+                <div class="navbar-icon" id="user-menu" style="position: relative;">
+                    <img src="" alt="User" class="avatar avatar-sm" id="navbar-avatar">
+
+                    <!-- Dropdown Menu -->
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <div class="dropdown-item" style="pointer-events: none; background: var(--bg-secondary);">
+                            <div style="display: flex; flex-direction: column;">
+                                <span style="font-weight: 600; color: var(--text-primary);"
+                                    id="dropdown-user-name">Usuário</span>
+                                <span style="font-size: 12px; color: var(--text-tertiary);"
+                                    id="dropdown-user-email">email@email.com</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> Perfil
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Configurações
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-error" id="logout-btn-dropdown">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Feed</span>
+                </a>
+                <a href="explore.html" class="sidebar-nav-item">
+                    <i class="fas fa-compass"></i>
+                    <span>Explorar</span>
+                </a>
+                <a href="map.html" class="sidebar-nav-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Mapa</span>
+                </a>
+                <a href="profile.html" class="sidebar-nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="sidebar-nav-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Salvos</span>
+                </a>
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="#" class="sidebar-nav-item" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Feed -->
+        <main class="feed">
+            <!-- Create Post -->
+            <div class="create-post-card">
+                <div class="create-post-header">
+                    <img src="" alt="User" class="avatar" id="create-post-avatar">
+                    <div class="create-post-input" id="open-create-modal">
+                        No que você está pensando?
+                    </div>
+                </div>
+                <div class="create-post-actions">
+                    <button class="create-post-action">
+                        <i class="fas fa-image" style="color: #10b981;"></i>
+                        <span>Foto</span>
+                    </button>
+                    <button class="create-post-action">
+                        <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i>
+                        <span>Localização</span>
+                    </button>
+                    <button class="create-post-action">
+                        <i class="fas fa-smile" style="color: #f59e0b;"></i>
+                        <span>Sentimento</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Posts will be rendered here -->
+            <div id="posts-container"></div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Featured Places -->
+            <div class="widget">
+                <h3 class="widget-title">Lugares em Destaque</h3>
+                <div id="featured-places"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="create-post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Criar Post</h2>
+                <button class="modal-close" id="close-create-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="create-post-form">
+                <div class="form-group">
+                    <textarea id="post-text" class="input" rows="4"
+                        placeholder="Compartilhe sua experiência em Ribeirão Pires..."
+                        style="resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Localização</label>
+                    <select id="post-location" class="input">
+                        <option value="">Selecione um local...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Imagem (URL)</label>
+                    <input type="url" id="post-image" class="input" placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-full">
+                    <i class="fas fa-paper-plane"></i>
+                    Publicar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

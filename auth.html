@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RP Turismo - Rede Social de Turismo de Ribeirão Pires">
+  <title>Entrar | RP Turismo</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-primary);
+      padding: var(--space-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('images/represa_billings_1764375607630.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.2;
+      z-index: 0;
+    }
+
+    .auth-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 450px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-10);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+
+    .auth-logo img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: var(--space-4);
+    }
+
+    .auth-logo h1 {
+      font-size: var(--text-3xl);
+      color: var(--white);
+      margin-bottom: var(--space-2);
+    }
+
+    .auth-logo p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: var(--text-sm);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+      background: rgba(255, 255, 255, 0.1);
+      padding: var(--space-1);
+      border-radius: var(--radius-lg);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: var(--space-3);
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: var(--font-semibold);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+
+    .form-label {
+      display: block;
+      color: var(--white);
+      font-weight: var(--font-medium);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: var(--space-4);
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      font-size: var(--text-base);
+      transition: all var(--transition-fast);
+    }
+
+    .form-input:focus {
+      background: var(--white);
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    .password-strength {
+      margin-top: var(--space-2);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: all var(--transition-base);
+      border-radius: var(--radius-full);
+    }
+
+    .strength-weak {
+      background: var(--error);
+      width: 25%;
+    }
+
+    .strength-fair {
+      background: var(--warning);
+      width: 50%;
+    }
+
+    .strength-good {
+      background: var(--info);
+      width: 75%;
+    }
+
+    .strength-strong {
+      background: var(--success);
+      width: 100%;
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .form-checkbox input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .form-checkbox label {
+      color: var(--white);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: var(--space-4);
+      background: var(--white);
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-weight: var(--font-bold);
+      font-size: var(--text-base);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-link {
+      text-align: center;
+      margin-top: var(--space-4);
+    }
+
+    .form-link a {
+      color: var(--white);
+      font-size: var(--text-sm);
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--error);
+      color: var(--white);
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-4);
+      font-size: var(--text-sm);
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+      animation: fadeInDown 0.3s ease-out;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <img src="images/rp_turismo_logo_1764375591956.png" alt="RP Turismo">
+        <h1>RP Turismo</h1>
+        <p>Descubra Ribeirão Pires</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Entrar</button>
+        <button class="auth-tab" data-tab="register">Cadastrar</button>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label class="form-label" for="login-email">E-mail</label>
+          <input type="email" id="login-email" class="form-input" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Senha</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-checkbox">
+          <input type="checkbox" id="remember-me">
+          <label for="remember-me">Lembrar-me</label>
+        </div>
+
+        <button type="submit" class="form-submit">Entrar</button>
+
+        <div class="form-link">
+          <a href="#" id="forgot-password">Esqueceu sua senha?</a>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="register-name">Nome completo</label>
+          <input type="text" id="register-name" class="form-input" placeholder="Seu nome" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-email">E-mail</label>
+          <input type="email" id="register-email" class="form-input" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-password">Senha</label>
+          <input type="password" id="register-password" class="form-input" placeholder="••••••••" required>
+          <div class="password-strength">
+            <div id="password-strength-bar" class="password-strength-bar"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="register-confirm">Confirmar senha</label>
+          <input type="password" id="register-confirm" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="form-submit">Criar conta</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="auth.js"></script>
+</body>
+
+</html>
