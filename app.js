@@ -252,7 +252,12 @@ function renderPosts(postsToRender = posts) {
         <p class="post-text">${escapeHtml(post.text)}</p>
         
         ${post.image ? `
-          <img src="${post.image}" alt="Post image" class="post-image" onerror="this.src='https://via.placeholder.com/600x400?text=Imagem+não+disponível'">
+          <img src="images/placeholder.svg" 
+               data-src="${post.image}" 
+               alt="Post image" 
+               class="post-image lazy-image" 
+               loading="lazy"
+               onerror="this.src='images/placeholder-error.svg'">
         ` : ''}
       </div>
       
