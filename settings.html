@@ -380,4 +380,20 @@
     </script>
 </body>
 
+
+        <!-- Security & Performance Scripts -->\r
+        <script src="security-enhancements.js"></script>\r
+        <script src="performance-optimizations.js"></script>\r
+        <script src="utils.js"></script>\r
+        \r
+        <!-- Service Worker Registration -->\r
+        <script>\r
+            if ('serviceWorker' in navigator) {\r
+                navigator.serviceWorker.register('/sw.js').then(registration => {\r
+                    console.log('SW registered:', registration);\r
+                }).catch(error => {\r
+                    console.log('SW registration failed:', error);\r
+                });\r
+            }\r
+        </script>
 </html>

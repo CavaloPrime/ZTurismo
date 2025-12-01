@@ -715,3 +715,89 @@ a:hover {
 .skeleton-card {
   height: 200px;
 }
+
+
+/* Performance & Loading States */
+
+/* Lazy Loading Image States */
+.lazy-image {
+    transition: opacity 0.3s ease;
+}
+
+.lazy-image.loading {
+    opacity: 0.6;
+    filter: blur(2px);
+}
+
+.lazy-image.loaded {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.lazy-image.error {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* Skeleton Loading Animation */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Image Placeholder */
+.image-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+}
+
+/* Enhanced Performance Indicators */
+.performance-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.performance-indicator.show {
+    opacity: 1;
+}
+
+.performance-indicator.good {
+    background: rgba(16, 185, 129, 0.9);
+}
+
+.performance-indicator.warning {
+    background: rgba(245, 158, 11, 0.9);
+}
+
+.performance-indicator.poor {
+    background: rgba(239, 68, 68, 0.9);
+}
